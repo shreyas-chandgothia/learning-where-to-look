@@ -15,5 +15,6 @@ experiments:
 	$(PY) experiments/e6_turbine/run_e6.py
 	$(PY) experiments/e6_turbine/run_e6.py --layout line
 	$(PY) experiments/e6_turbine/data_summary.py
+	cd experiments && $(PY) make_paper_figures.py
 
 .PHONY: test quick experiments
