@@ -11,6 +11,6 @@ from .baselines import (WeitzmanDistancePolicy, nearest_first_policy, no_walkbac
                         best_one_sided_policy, all_baselines, reservation_value)
 from .rounding import round_instance, round_down, rounded_policy
 from .learning import sample_missions, empirical_instance, plug_in, fixed_route_learner, erm_fixed_route
-from .examples import running_example, spider_example, one_sided_tight
+from .examples import running_example, spider_example, one_sided_tight, fr_gap_example
 
 __all__ = [n for n in dir() if not n.startswith("_")]

@@ -16,3 +16,14 @@ def spider_example() -> Spider:
 def one_sided_tight(p: float, eta: float) -> Spider:
     """Two sites at -eta and +eta, each worth 1 w.p. p (one-sided policies get about half)."""
     return line(left=[(eta, two_point(1.0, p))], right=[(eta, two_point(1.0, p))])
+
+
+def fr_gap_example() -> Spider:
+    """A line where adapting the route matters: FR / OPT ~ 0.865 (rounded from the e2_fr_search worst case).
+
+    Left:  0.9: 4 w.p. 0.7 (else 0);  1.5: 4.7 for sure.
+    Right: 0.3: 11.5 w.p. 0.05;       3.4: 20.5 w.p. 0.3.
+    OPT ~ 3.812, best fixed route ~ 3.298.
+    """
+    return line(left=[(0.9, two_point(4.0, 0.7)), (1.5, point(4.7))],
+                right=[(0.3, two_point(11.5, 0.05)), (3.4, two_point(20.5, 0.3))])

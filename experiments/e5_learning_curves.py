@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from common import out_dir, parser, write_csv, write_meta
-from pandora_travel import (best_fixed_route, evaluate, fixed_route_learner, plug_in, running_example,
-                            sample_missions, solve)
+from pandora_travel import (best_fixed_route, evaluate, fixed_route_learner, fr_gap_example, plug_in,
+                            running_example, sample_missions, solve)
 from pandora_travel.generators import random_line
 
 args = parser(__doc__).parse_args()
@@ -19,7 +19,8 @@ rng = np.random.default_rng(args.seed)
 Ns = [2, 8, 32, 128] if args.quick else [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
 reps = 10 if args.quick else 100
 instances = {"running example": running_example(),
-             "random line (n=6)": random_line(np.random.default_rng(args.seed + 1), 6, family="sure_gamble")}
+             "random line (n=6)": random_line(np.random.default_rng(args.seed + 1), 6, family="sure_gamble"),
+             "adaptivity matters (FR/OPT = 0.865)": fr_gap_example()}
 rows = []
 d = out_dir("e5")
 fig, axes = plt.subplots(1, len(instances), figsize=(5 * len(instances), 3.4))

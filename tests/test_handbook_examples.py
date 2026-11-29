@@ -4,7 +4,7 @@ import math
 from pandora_travel import (CostModel, WeitzmanDistancePolicy, best_fixed_route, evaluate,
                             no_walkback_policy, one_sided_tight, one_sided_values, reservation_value,
                             round_instance, rounded_policy, running_example, solve, spider_example,
-                            two_point, point)
+                            two_point, point, fr_gap_example)
 from pandora_travel.dp import start
 
 close = lambda a, b: math.isclose(a, b, abs_tol=1e-9)
@@ -87,3 +87,10 @@ def test_rounding_examples():
         assert close(sol.value, rounded_opt)
         assert close(evaluate(EX, rounded_policy(sol.action, gamma)), real)
         assert real >= rounded_opt >= 3.0 - gamma
+
+
+def test_fr_gap_example():
+    inst = fr_gap_example()
+    opt, (fr, _) = solve(inst).value, best_fixed_route(inst)
+    assert abs(opt - 3.81215) < 1e-6 and abs(fr - 3.298) < 1e-6
+    assert 0.86 < fr / opt < 0.87
