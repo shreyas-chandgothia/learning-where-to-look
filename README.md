@@ -49,8 +49,9 @@ Each script writes CSV, PNG and `meta.json` files to `results/<name>/`. Use `--q
 |---|---|---|
 | `experiments/e0_dp_vs_bruteforce.py` | Theorems 1, 3 | DP = brute force on random lines and spiders |
 | `experiments/e1_baselines.py` | motivation | value/OPT of simple rules on three families |
-| `experiments/e2_structure.py` | Lemma 2, Theorem 4 | G(b) curve; FR/OPT; reversals; walk-back cost |
+| `experiments/e2_structure.py` | Lemma 2, Theorem 4 | G(b) curve; FR/OPT; reversals; walk-back cost (records how sites split between the sides) |
 | `experiments/e2_fr_search.py` | open problem 1 | random + local search for the worst FR/OPT (evidence, not proof) |
+| `experiments/e2_spiders.py` | Theorem 4 (spiders) | FR/OPT on random 3- and 4-leg spiders |
 | `experiments/e3_rounding.py` | Theorem 2 | loss vs. grid step; running time |
 | `experiments/e4_spiders.py` | Theorem 3 | running time vs. n for k = 2, 3, 4 |
 | `experiments/e5_learning_curves.py` | Theorems 5, 6 | true value of learned policies vs. number of missions |

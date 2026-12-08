@@ -52,22 +52,26 @@ for n in sizes:
         fr, _ = best_fixed_route(inst)
         nwb = solve(inst, CostModel(walk_back=False)).value
         rev = expected_reversals(inst, solve(inst).action)
-        rows.append((n, t, opt, fr, fr / opt, nwb, rev))
-write_csv(d / "e2bcd.csv", rows, ["n", "instance", "OPT", "FR", "FR_over_OPT", "OPT_no_walkback", "expected_reversals"])
+        n_left, n_right = len(inst.legs[0]), len(inst.legs[1])
+        rows.append((n, t, n_left, n_right, opt, fr, fr / opt, nwb, rev))
+write_csv(d / "e2bcd.csv", rows, ["n", "instance", "n_left", "n_right", "OPT", "FR", "FR_over_OPT",
+                                  "OPT_no_walkback", "expected_reversals"])
 
 fig, axes = plt.subplots(1, 3, figsize=(12, 3.4))
-axes[0].hist([r[4] for r in rows], bins=30)
+axes[0].hist([r[6] for r in rows], bins=30)
 axes[0].axvline(0.5, color="red", ls="--", label="proven floor 1/2")
 axes[0].set_xlabel("FR / OPT")
 axes[0].legend(frameon=False)
-axes[1].plot(sizes, [np.mean([r[6] for r in rows if r[0] == n]) for n in sizes], "o-")
+axes[1].plot(sizes, [np.mean([r[8] for r in rows if r[0] == n]) for n in sizes], "o-")
 axes[1].set_xlabel("n")
 axes[1].set_ylabel("mean expected reversals")
-axes[2].plot(sizes, [np.mean([r[5] / r[2] for r in rows if r[0] == n]) for n in sizes], "o-")
+axes[2].plot(sizes, [np.mean([r[7] / r[4] for r in rows if r[0] == n]) for n in sizes], "o-")
 axes[2].set_xlabel("n")
 axes[2].set_ylabel("no-walk-back value / OPT")
 fig.tight_layout()
 fig.savefig(d / "e2bcd.png", dpi=150)
 write_meta(d / "meta.json", sizes=sizes, per_size=per, seed=args.seed,
-           min_FR_over_OPT=min(r[4] for r in rows))
-print(f"E2: {len(rows)} instances; min FR/OPT = {min(r[4] for r in rows):.3f}")
+           min_FR_over_OPT=min(r[6] for r in rows),
+           one_sided=sum(1 for r in rows if min(r[2], r[3]) == 0))
+print(f"E2: {len(rows)} instances ({sum(1 for r in rows if min(r[2], r[3]) == 0)} with all sites on one side); "
+      f"min FR/OPT = {min(r[6] for r in rows):.3f}")

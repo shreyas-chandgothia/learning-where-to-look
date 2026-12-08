@@ -25,6 +25,11 @@ def test_plug_in_failure_probabilities():
     probs = {N: binom_tail(N, 0.25, lambda k: 3 * k > N) for N in range(1, 400)}
     assert all(probs[N] <= 0.05 for N in range(78, 400))
     assert probs[77] > 0.05
+    # the library breaks the tie phat = 1/3 toward A (leg 0), so plug-in errs iff phat >= 1/3:
+    # then N >= 88 is needed (the number quoted in the paper)
+    probs_ties = {N: binom_tail(N, 0.25, lambda k: 3 * k >= N) for N in range(1, 400)}
+    assert all(probs_ties[N] <= 0.05 for N in range(88, 400))
+    assert probs_ties[87] > 0.05
 
 
 def test_theorem5_bound():
